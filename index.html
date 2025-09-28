@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FreshAir — бутилированный воздух</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#7dd3fc;
+      --glass: rgba(255,255,255,0.06);
+      --soft: rgba(255,255,255,0.03);
+      --text:#e6eef8;
+      --muted:#9fb3c8;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#071022 70%);color:var(--text);min-height:100vh}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#7dd3fc33,#a78bfa33);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text);box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    .brand h1{font-size:18px;margin:0}
+    nav a{color:var(--muted);text-decoration:none;margin-left:16px}
+
+    /* Hero */
+    .hero{position:relative;padding:48px 28px 80px;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:18px;padding:28px;backdrop-filter: blur(6px);box-shadow:0 8px 40px rgba(2,6,23,0.7)}
+    .hero h2{font-size:34px;margin:0 0 10px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cta{display:inline-block;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#a78bfa);color:#052230;font-weight:600;text-decoration:none;box-shadow:0 10px 30px rgba(123,200,255,0.12);transform:translateY(0);transition:transform .22s}
+    .cta:hover{transform:translateY(-4px)}
+
+    /* Animated floating clouds */
+    .scene{position:relative;height:280px;border-radius:14px;overflow:hidden;margin-top:18px}
+    .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(105%) saturate(110%)}
+    .clouds{position:absolute;left:-10%;top:10%;width:120%;height:120%;pointer-events:none}
+    .cloud{position:absolute;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.55) 30%, rgba(255,255,255,0.15) 60%);width:160px;height:80px;border-radius:80px;opacity:0.9}
+    .cloud.c1{top:10%;left:5%;animation:float 12s linear infinite}
+    .cloud.c2{top:60%;left:-8%;width:220px;height:120px;animation:float 18s linear infinite}
+    @keyframes float{0%{transform:translateX(-30%) translateY(0)}50%{transform:translateX(30%) translateY(-8px)}100%{transform:translateX(-30%) translateY(0)}}
+
+    /* Products */
+    .products{padding:18px 28px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .product{background:linear-gradient(180deg,var(--glass),transparent);border-radius:14px;padding:16px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.04)}
+    .product .media{height:160px;border-radius:10px;overflow:hidden;position:relative}
+    .product img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
+    .product:hover img{transform:scale(1.06)}
+    .tag{position:absolute;left:12px;top:12px;background:linear-gradient(90deg,#ffb36633,#ff66b733);padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px;color:var(--text);backdrop-filter: blur(4px)}
+    .price{font-weight:800;font-size:20px}
+    .muted{color:var(--muted);font-size:14px}
+    .buy{display:inline-block;margin-top:10px;padding:10px 14px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text);text-decoration:none}
+    .product .ribbon{position:absolute;right:-60px;top:18px;transform:rotate(30deg);padding:8px 70px;background:linear-gradient(90deg,#ffecd1,#ffd6e0);color:#08202a;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,0.35)}
+
+    /* Footer */
+    footer{padding:28px;color:var(--muted);text-align:center;border-top:1px solid rgba(255,255,255,0.03)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">FA</div>
+      <div>
+        <h1>FreshAir</h1>
+        <div style="font-size:12px;color:var(--muted)">Чистый бутилированный воздух — в любой момент</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#products">Продукты</a>
+      <a href="#about">О нас</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-card">
+      <h2>Дышите эксклюзивно — воздух из особенных мест</h2>
+      <p>Мы собираем и бутилируем атмосферу — от тихой горы до сахарной фабрики. Уникальные ароматы и эмоции в компактной банке.
+      </p>
+      <a class="cta" href="#products">Выбрать воздух</a>
+
+      <div class="scene" aria-hidden>
+        <img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?auto=format&fit=crop&w=1400&q=60" alt="sea horizon"/>
+        <div class="clouds">
+          <div class="cloud c1"></div>
+          <div class="cloud c2"></div>
+        </div>
+      </div>
+
+      <p style="margin-top:12px;color:var(--muted);font-size:13px">Перейдите к товарам — у каждого варианта: описание, состав атмосферы и визуализация упаковки.</p>
+    </div>
+
+    <aside class="hero-card" style="text-align:center">
+      <h3 style="margin-top:0">Быстрая покупка</h3>
+      <p class="muted">Выберите один из трёх фирменных купажей</p>
+      <div style="margin-top:12px">
+        <div style="display:flex;gap:8px;justify-content:center">
+          <div style="width:64px;height:64px;border-radius:12px;background:linear-gradient(180deg,#e6f9ff33,#f6e6ff33);display:flex;align-items:center;justify-content:center;font-weight:700">HN</div>
+          <div style="width:64px;height:64px;border-radius:12px;background:linear-gradient(180deg,#eafff033,#fff0f733);display:flex;align-items:center;justify-content:center;font-weight:700">MT</div>
+          <div style="width:64px;height:64px;border-radius:12px;background:linear-gradient(180deg,#fff7e633,#ffe6f333);display:flex;align-items:center;justify-content:center;font-weight:700">CL</div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:14px">Объём: 250 мл — герметичная стеклянная банка. Бесплатная упаковка и индивидуальная карточка происхождения.</p>
+    </aside>
+  </section>
+
+  <main id="products" class="products">
+
+    <!-- Haiti island air -->
+    <article class="product">
+      <div class="media">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=60" alt="Haiti island coastline"/>
+        <div class="tag">Остров Гаити</div>
+      </div>
+      <div style="padding:12px 4px">
+        <h4 style="margin:0 0 6px">Островной бриз — Гаити</h4>
+        <div class="muted">Смесь морского бриза, нот кокосового леса и теплого солнца.</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+          <div>
+            <div class="price">€19</div>
+            <div class="muted">250 мл / стекло</div>
+          </div>
+          <div>
+            <a class="buy" href="#">Купить</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Mountain air -->
+    <article class="product">
+      <div class="media">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=60" alt="mountain view"/>
+        <div class="tag">Горный</div>
+      </div>
+      <div style="padding:12px 4px">
+        <h4 style="margin:0 0 6px">Горный пик — альпийская свежесть</h4>
+        <div class="muted">Прохлада вечной сосны, минеральная свежесть струящихся ручьёв.</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+          <div>
+            <div class="price">€22</div>
+            <div class="muted">250 мл / стекло</div>
+          </div>
+          <div>
+            <a class="buy" href="#">Купить</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Cola air -->
+    <article class="product">
+      <div class="media">
+        <img src="https://images.unsplash.com/photo-1613472043239-d176bbd1829e?auto=format&fit=crop&w=1200&q=60" alt="cola drink"/>
+        <div class="tag">Со вкусом колы</div>
+      </div>
+      <div style="padding:12px 4px;position:relative">
+        <h4 style="margin:0 0 6px">Искристый купаж — аромат колы</h4>
+        <div class="muted">Газированная свежесть, карамельные и цитрусовые ноты.</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+          <div>
+            <div class="price">€17</div>
+            <div class="muted">250 мл / стекло</div>
+          </div>
+          <div>
+            <a class="buy" href="#">Купить</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer id="contact">
+    <div style="max-width:900px;margin:0 auto;padding:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <strong>FreshAir</strong> — бутилированный воздух © 2025
+        </div>
+        <div style="color:var(--muted)">Email: hello@freshair.example • Доставка по всей Европе</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
